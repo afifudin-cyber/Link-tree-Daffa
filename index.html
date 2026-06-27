@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mie Hompimpa - Linktree</title>
+    <!-- Menggunakan Font Poppins agar terlihat modern dan profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Menggunakan Font Awesome untuk Icon Media Sosial -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Background gradasi merah, orange, hitam dengan style modern */
+            background: linear-gradient(135deg, #000000 20%, #8B0000 60%, #FF4500 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Lingkaran Logo Usaha */
+        .logo-container {
+            width: 110px;
+            height: 110px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            border: 4px solid #FF4500;
+            box-shadow: 0 0 20px rgba(255, 69, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Placeholder jika belum ada gambar logo */
+        .logo-placeholder {
+            color: #000000;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Nama Usaha dengan Border Kontras */
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 5px 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border: 2px solid #FF4500;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Slogan / Tagline */
+        .tagline {
+            font-size: 14px;
+            font-weight: 400;
+            color: #f0f0f0;
+            margin-bottom: 35px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Grid Tombol Utama */
+        .links-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        /* Desain Tombol yang Kontras dan Beranimasi */
+        .link-btn {
+            display: block;
+            padding: 16px 20px;
+            color: #000000;
+            background-color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 12px;
+            border: 3px solid #FF4500;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animasi Hover Tombol */
+        .link-btn:hover {
+            transform: translateY(-5px);
+            background-color: #FF4500;
+            color: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 8px 25px rgba(255, 69, 0, 0.6);
+        }
+
+        /* Area Media Sosial di Paling Bawah */
+        .social-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            color: #ffffff;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.6);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            border: 2px solid #FF4500;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animasi Hover Icon Sosmed */
+        .social-icon:hover {
+            transform: scale(1.2);
+            color: #FF4500;
+            background-color: #ffffff;
+            border-color: #000000;
+            box-shadow: 0 6px 15px rgba(255, 45, 0, 0.5);
+        }
+
+        /* Animasi Efek Muncul Awal */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Lingkaran Logo -->
+        <div class="logo-container">
+            <!-- Ganti 'logo.png' dengan file logo usaha jika sudah ada -->
+            <img src="logo.png" alt="Logo Mie Hompimpa" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="logo-placeholder" style="display: none;">LOGO KAMI</div>
+        </div>
+
+        <!-- Nama Usaha -->
+        <div class="brand-name">Mie Hompimpa</div>
+
+        <!-- Slogan Usaha -->
+        <div class="tagline">
+            Rasakan pedasnya, nikmati rasanya, dan buktikan keberanianmu!
+        </div>
+
+        <!-- Tombol-Tombol Utama -->
+        <div class="links-wrapper">
+            <!-- Tombol 1: Daftar Menu (Sekarang Mengarah ke menu.html) -->
+            <a href="menu.html" class="link-btn">
+                <i class="fas fa-utensils" style="margin-right: 8px;"></i> Daftar Menu
+            </a>
+
+            <!-- Tombol 2: Cara Memesan -->
+            <a href="cara .html" class="link-btn">
+                <i class="fas fa-shopping-cart" style="margin-right: 8px;"></i> Cara Memesan (Online & Offline)
+            </a>
+
+            <!-- Tombol 3: Lokasi Usaha -->
+            <a href="maps.html" class="link-btn">
+                <i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> Lokasi Usaha
+            </a>
+
+            <!-- Tombol 4: Ulasan Pelanggan -->
+            <a href="ulasan.html" class="link-btn">
+                <i class="fas fa-star" style="margin-right: 8px;"></i> Ulasan Orang-Orang
+            </a>
+        </div>
+
+        <!-- Icon Sosial Media -->
+        <div class="social-wrapper">
+            <!-- Instagram -->
+            <a href="https://instagram.com/username_instagram_anda" target="_blank" class="social-icon" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <!-- Facebook -->
+            <a href="https://facebook.com/username_facebook_anda" target="_blank" class="social-icon" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            
+            <!-- Tiktok -->
+            <a href="https://tiktok.com/@username_tiktok_anda" target="_blank" class="social-icon" title="Tiktok">
+                <i class="fab fa-tiktok"></i>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

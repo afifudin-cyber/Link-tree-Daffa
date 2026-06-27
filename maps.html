@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hompimpa Mie - Lokasi</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+html,body{
+    margin:0;
+    height:100%;
+    font-family:Arial,Helvetica,sans-serif;
+}
+#map{
+    width:100%;
+    height:100vh;
+}
+.info{
+    position:absolute;
+    top:15px;
+    left:15px;
+    z-index:1000;
+    background:#fff;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,.25);
+    max-width:320px;
+}
+.info h2{
+    margin:0 0 10px;
+    color:#e65100;
+}
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 16px;
+    background:#1976d2;
+    color:#fff;
+    text-decoration:none;
+    border-radius:6px;
+}
+.btn:hover{
+    background:#0d47a1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="info">
+    <h2>🍜 Hompimpa Mie</h2>
+
+    <b>Alamat</b><br>
+    9WJG+3H<br>
+    Bulak, Nglaban<br>
+    Kecamatan Loceret<br>
+    Kabupaten Nganjuk<br>
+    Jawa Timur 64471
+
+    <br><br>
+
+    <a class="btn"
+       href="https://www.google.com/maps/search/?api=1&query=9WJG%2B3H+Nglaban+Kabupaten+Nganjuk+Jawa+Timur"
+       target="_blank">
+       📍 Buka di Google Maps
+    </a>
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// Koordinat sementara (perkiraan wilayah Plus Code 9WJG+3H)
+const lat = -7.6245;
+const lng = 111.9284;
+
+const map = L.map('map').setView([lat, lng], 18);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'© OpenStreetMap'
+}).addTo(map);
+
+const marker = L.marker([lat,lng]).addTo(map);
+
+marker.bindPopup(`
+<b>🍜 Hompimpa Mie</b><br>
+9WJG+3H<br>
+Bulak, Nglaban<br>
+Loceret, Nganjuk
+`).openPopup();
+
+L.circle([lat,lng],{
+    radius:30,
+    color:"#ff0000",
+    fillColor:"#ff5252",
+    fillOpacity:0.35
+}).addTo(map);
+
+</script>
+
+</body>
+</html>

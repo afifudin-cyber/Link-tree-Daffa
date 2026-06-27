@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mie Hompimpa - Linktree</title>
+    <!-- Google Fonts untuk kesan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #212529;
+            --card-bg: #ffffff;
+            --accent-color: #d32f2f; /* Warna merah khas kuliner pedas namun tetap elegan */
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        /* Profile Section */
+        .profile {
+            margin-bottom: 32px;
+        }
+
+        .profile-logo {
+            width: 85px;
+            height: 85px;
+            background-color: var(--accent-color);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 auto 16px;
+            box-shadow: 0 4px 10px rgba(211, 47, 47, 0.2);
+        }
+
+        .profile h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #111;
+        }
+
+        .profile p {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        /* Section Title */
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #868e96;
+            margin: 24px 0 12px;
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        /* Link Buttons & Accordions */
+        .link-item {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: var(--border-radius);
+            margin-bottom: 12px;
+            padding: 16px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .link-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-color);
+        }
+
+        .link-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .link-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .link-icon {
+            font-size: 12px;
+            color: #868e96;
+            transition: transform 0.2s ease;
+        }
+
+        /* Content inside accordion */
+        .link-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.6;
+        }
+
+        .link-content ol {
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+
+        .link-content li {
+            margin-bottom: 8px;
+        }
+
+        .link-content strong {
+            color: var(--accent-color);
+        }
+
+        /* Class to toggle accordion */
+        .active .link-content {
+            max-height: 350px;
+            margin-top: 8px;
+        }
+
+        .active .link-icon {
+            transform: rotate(180deg);
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Profile -->
+        <div class="profile">
+            <div class="profile-logo">MH</div>
+            <h1>Mie Hompimpa</h1>
+            <p>Panduan Praktis Cara Memesan Menu Favoritmu</p>
+        </div>
+
+        <!-- Offline Section -->
+        <div class="section-title">Pemesanan Langsung (Offline)</div>
+        
+        <div class="link-item" onclick="toggleAccordion(this)">
+            <div class="link-header">
+                <span class="link-title">🚶 Cara Pesan di Kasir Mie Hompimpa</span>
+                <span class="link-icon">▼</span>
+            </div>
+            <div class="link-content">
+                <ol>
+                    <li>Antre dengan tertib di jalur kasir yang telah disediakan.</li>
+                    <li>Sebutkan pilihan **Menu Mie, Level Pedas, dan Dimsum/Minuman** Anda kepada kasir.</li>
+                    <li>Kasir akan mencatat pesanan, mengonfirmasi ulang, dan menginfokan total nota.</li>
+                    <li>Pilih metode pembayaran (Tunai atau Non-Tunai) lalu selesaikan pembayaran.</li>
+                    <li>Terima struk belanja dan nomor meja/nomor antrean makanan Anda.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Online / Mobile Section -->
+        <div class="section-title">Metode Pembayaran Mobile</div>
+
+        <div class="link-item" onclick="toggleAccordion(this)">
+            <div class="link-header">
+                <span class="link-title">📱 Bayar Pakai First Bank Mobile</span>
+                <span class="link-icon">▼</span>
+            </div>
+            <div class="link-content">
+                <ol>
+                    <li>Saat memesan di kasir, sampaikan bahwa Anda ingin membayar menggunakan **First Bank Mobile**.</li>
+                    <li>Buka aplikasi **First Bank Mobile** di *smartphone* Anda.</li>
+                    <li>Pilih menu **Bayar / QRIS** pada halaman utama aplikasi.</li>
+                    <li>Arahkan kamera ponsel untuk memindai (*scan*) kode QRIS resmi Mie Hompimpa yang ada di meja kasir.</li>
+                    <li>Periksa nama merchant (Mie Hompimpa) dan nominal, masukkan PIN transaksi Anda.</li>
+                    <li>Tunjukkan layar bukti "Transaksi Sukses" kepada kasir untuk verifikasi nota.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Bantuan & Media Sosial -->
+        <div class="section-title">Hubungi Kami</div>
+        
+        <div class="link-item" onclick="window.open('https://wa.me/628123456789', '_blank')">
+            <div class="link-header">
+                <span class="link-title">💬 WhatsApp Customer Service</span>
+                <span class="link-icon">➜</span>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            &copy; 2026 Mie Hompimpa. All rights reserved.
+        </footer>
+    </div>
+
+    <!-- JavaScript untuk fungsi Akordion (Buka/Tutup Panduan) -->
+    <script>
+        function toggleAccordion(element) {
+            const items = document.querySelectorAll('.link-item');
+            items.forEach(item => {
+                if (item !== element) {
+                    item.classList.remove('active');
+                }
+            });
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
